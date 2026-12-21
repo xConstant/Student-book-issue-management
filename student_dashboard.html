@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Student Dashboard{% endblock %}
+{% block content %}
+<h2>Welcome, {{ session.name }}</h2>
+
+<div class="cards">
+    <div class="card"><h3>{{ issued_count }}</h3><p>Books currently issued</p></div>
+    <div class="card {% if overdue_count > 0 %}card-danger{% endif %}"><h3>{{ overdue_count }}</h3><p>Overdue books</p></div>
+    <div class="card"><h3>Rs {{ current_fine }}</h3><p>Total fine</p></div>
+</div>
+
+<div class="quick-links">
+    <a class="btn" href="/books">Browse Books</a>
+    <a class="btn" href="/issued">My Issued Books</a>
+    <a class="btn btn-grey" href="/history">History</a>
+</div>
+{% endblock %}

@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Login</h2>
+
+    <p class="form-description">
+        Select your account type to continue.
+    </p>
+
+
+    <!-- Account Type Selection -->
+
+    <div class="login-type-selection">
+
+        <button
+            type="button"
+            class="login-type-btn active"
+            id="studentBtn"
+            onclick="selectLoginType('student')"
+        >
+            <i class="fa-solid fa-user"></i>
+            <span>Student</span>
+        </button>
+
+
+        <button
+            type="button"
+            class="login-type-btn"
+            id="adminBtn"
+            onclick="selectLoginType('admin')"
+        >
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Librarian / Admin</span>
+        </button>
+
+    </div>
+
+
+    <!-- Login Form -->
+
+    <form
+        method="POST"
+        action="/login"
+        id="login-form"
+    >
+
+        <!-- Selected account type -->
+        <input
+            type="hidden"
+            name="role"
+            id="role"
+            value="student"
+        >
+
+
+        <!-- Username / Email -->
+
+        <label
+            for="username"
+            id="username-label"
+        >
+            Email
+        </label>
+
+        <input
+            type="text"
+            name="username"
+            id="username"
+            placeholder="Enter your student email"
+            required
+        >
+
+
+        <!-- Password -->
+
+        <label for="password">
+            Password
+        </label>
+
+        <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Enter your password"
+            required
+        >
+
+
+        <button
+            type="submit"
+            class="btn"
+        >
+            Login
+        </button>
+
+    </form>
+
+
+    <!-- Student registration -->
+
+    <div
+        id="studentRegister"
+        class="form-footer"
+    >
+
+        <p>
+            Don't have a student account?
+
+            <a href="/register">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+
+    <!-- Demo credentials -->
+
+    <p
+        class="hint"
+        id="demoHint"
+    >
+        Demo Student:
+        student@example.com / student123
+    </p>
+
+</div>
+
+
+<script>
+
+function selectLoginType(type) {
+
+    const studentBtn =
+        document.getElementById("studentBtn");
+
+    const adminBtn =
+        document.getElementById("adminBtn");
+
+    const roleInput =
+        document.getElementById("role");
+
+    const usernameLabel =
+        document.getElementById("username-label");
+
+    const usernameInput =
+        document.getElementById("username");
+
+    const studentRegister =
+        document.getElementById("studentRegister");
+
+    const demoHint =
+        document.getElementById("demoHint");
+
+
+    if (type === "student") {
+
+        studentBtn.classList.add("active");
+        adminBtn.classList.remove("active");
+
+        roleInput.value = "student";
+
+        usernameLabel.textContent = "Email";
+
+        usernameInput.placeholder =
+            "Enter your student email";
+
+        studentRegister.style.display = "block";
+
+        demoHint.textContent =
+            "Demo Student: student@example.com / student123";
+
+    }
+
+    else {
+
+        adminBtn.classList.add("active");
+        studentBtn.classList.remove("active");
+
+        roleInput.value = "admin";
+
+        usernameLabel.textContent = "Username";
+
+        usernameInput.placeholder =
+            "Enter your admin username";
+
+        studentRegister.style.display = "none";
+
+        demoHint.textContent =
+            "";
+    }
+}
+
+</script>
+
+{% endblock %}

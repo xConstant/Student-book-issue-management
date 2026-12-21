@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<h2>Books</h2>
+
+<form method="GET" action="/books" class="search-box">
+    <input type="text" name="search" value="{{ search }}" placeholder="Search by title, author or category">
+    <button type="submit" class="btn">Search</button>
+    {% if search %}<a class="btn btn-grey" href="/books">Clear</a>{% endif %}
+</form>
+
+<table>
+    <tr><th>Title</th><th>Author</th><th>Category</th><th>Available</th><th>Action</th></tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.available_copies }} / {{ book.total_copies }}</td>
+        <td>
+            {% if book.available_copies > 0 %}
+            <form method="POST" action="/issue/{{ book.id }}" class="confirm" data-message="Issue '{{ book.title }}'?">
+                <button type="submit" class="btn btn-small">Issue</button>
+            </form>
+            {% else %}
+            <span class="badge badge-grey">Not available</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No books found.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Issued Books{% endblock %}
+{% block content %}
+<h2>My Issued Books</h2>
+
+<table>
+    <tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Status</th><th>Fine so far</th><th>Action</th></tr>
+    {% for item in issued %}
+    <tr>
+        <td>{{ item.title }}</td>
+        <td>{{ item.issue_date }}</td>
+        <td>{{ item.due_date }}</td>
+        <td>
+            {% if item.status == 'Overdue' %}
+            <span class="badge badge-red">Overdue</span>
+            {% else %}
+            <span class="badge badge-green">Issued</span>
+            {% endif %}
+        </td>
+        <td>Rs {{ item.fine }}</td>
+        <td>
+            <form method="POST" action="/return/{{ item.id }}" class="confirm" data-message="Return '{{ item.title }}'?">
+                <button type="submit" class="btn btn-small">Return</button>
+            </form>
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">You have no issued books. <a href="/books">Browse books</a></td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

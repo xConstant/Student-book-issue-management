@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="cards">
+    <div class="card"><h3>{{ total_books }}</h3><p>Total books (copies)</p></div>
+    <div class="card"><h3>{{ total_students }}</h3><p>Total students</p></div>
+    <div class="card"><h3>{{ issued_count }}</h3><p>Currently issued</p></div>
+    <div class="card {% if overdue_count > 0 %}card-danger{% endif %}"><h3>{{ overdue_count }}</h3><p>Overdue books</p></div>
+    <div class="card"><h3>Rs {{ total_fines }}</h3><p>Total fines</p></div>
+</div>
+
+<div class="quick-links">
+    <a class="btn" href="/admin/books">Manage Books</a>
+    <a class="btn" href="/admin/students">Students</a>
+    <a class="btn" href="/admin/issues">All Issues</a>
+</div>
+{% endblock %}

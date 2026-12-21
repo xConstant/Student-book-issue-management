@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Student Book Issue Management System
+        {% endblock %}
+    </title>
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- Main CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <a
+            class="brand"
+            href="/"
+        >
+            📚 Book Issue System
+        </a>
+
+
+        <div class="nav-links">
+
+            {% if session.role == 'student' %}
+
+                <a href="/student">
+                    Dashboard
+                </a>
+
+                <a href="/books">
+                    Books
+                </a>
+
+                <a href="/issued">
+                    My Books
+                </a>
+
+                <a href="/history">
+                    History
+                </a>
+
+                <a href="/logout">
+                    Logout ({{ session.name }})
+                </a>
+
+
+            {% elif session.role == 'admin' %}
+
+                <a href="/admin">
+                    Dashboard
+                </a>
+
+                <a href="/admin/books">
+                    Manage Books
+                </a>
+
+                <a href="/admin/students">
+                    Students
+                </a>
+
+                <a href="/admin/issues">
+                    Issues
+                </a>
+
+                <a href="/logout">
+                    Logout
+                </a>
+
+
+            {% else %}
+
+                <a href="/">
+                    Home
+                </a>
+
+                <a href="/login">
+                    Login
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+
+    <!-- Main Content -->
+
+    <main class="container">
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>

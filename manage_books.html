@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Manage Books{% endblock %}
+{% block content %}
+<h2>Manage Books</h2>
+
+<!-- One form for both Add and Edit. If edit_book exists, the form is filled in. -->
+<div class="form-box wide">
+    <h3>{% if edit_book %}Edit Book{% else %}Add New Book{% endif %}</h3>
+    <form method="POST" action="/admin/books" class="book-form">
+        <input type="hidden" name="book_id" value="{{ edit_book.id if edit_book else '' }}">
+        <input type="text" name="title" placeholder="Title" value="{{ edit_book.title if edit_book else '' }}" required>
+        <input type="text" name="author" placeholder="Author" value="{{ edit_book.author if edit_book else '' }}" required>
+        <input type="text" name="category" placeholder="Category" value="{{ edit_book.category if edit_book else '' }}">
+        <input type="number" name="total_copies" min="1" placeholder="Copies" value="{{ edit_book.total_copies if edit_book else 1 }}" required>
+        <button type="submit" class="btn">{% if edit_book %}Save{% else %}Add{% endif %}</button>
+        {% if edit_book %}<a class="btn btn-grey" href="/admin/books">Cancel</a>{% endif %}
+    </form>
+</div>
+
+<table>
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Available / Total</th><th>Actions</th></tr>
+    {% for book in books %}
+    <tr>
+        <td>{{ book.id }}</td>
+        <td>{{ book.title }}</td>
+        <td>{{ book.author }}</td>
+        <td>{{ book.category }}</td>
+        <td>{{ book.available_copies }} / {{ book.total_copies }}</td>
+        <td class="actions">
+            <a class="btn btn-small btn-grey" href="/admin/books?edit={{ book.id }}">Edit</a>
+            <form method="POST" action="/admin/books/delete/{{ book.id }}" class="confirm" data-message="Delete '{{ book.title }}'?">
+                <button type="submit" class="btn btn-small btn-red">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

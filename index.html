@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Student Book Issue Management System</h1>
+    <p>A simple college library system. Students can search, issue and return books.
+       The librarian can manage books, students, issues and fines.</p>
+    <a class="btn" href="/login">Login</a>
+</section>
+
+<section class="rules-section">
+
+    <div class="rules-header">
+        <div class="rules-title-icon">
+            <i class="fa-solid fa-clipboard-list"></i>
+        </div>
+
+        <h2>Key Rules</h2>
+    </div>
+
+    <div class="rules-list">
+
+        <!-- Rule 1 -->
+        <div class="rule">
+            <div class="rule-number">1</div>
+
+            <div class="rule-icon">
+                <i class="fa-regular fa-calendar"></i>
+            </div>
+
+            <div class="rule-content">
+                <p>
+                    Books can be issued for a period of
+                    <strong>14 days.</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="rule">
+            <div class="rule-number">2</div>
+
+            <div class="rule-icon">
+                <i class="fa-solid fa-indian-rupee-sign"></i>
+            </div>
+
+            <div class="rule-content">
+                <p>
+                    A fine of <strong>Rs 5 per day</strong> will be charged
+                    for books returned after the due date.
+                </p>
+            </div>
+        </div>
+
+        <!-- Rule 3 -->
+        <div class="rule">
+            <div class="rule-number">3</div>
+
+            <div class="rule-icon">
+                <i class="fa-solid fa-user-lock"></i>
+            </div>
+
+            <div class="rule-content">
+                <p>
+                    <strong>Students</strong> should log in using the
+                    Student account, while <strong>Librarians</strong>
+                    should log in using the Admin account.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

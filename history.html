@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}History{% endblock %}
+{% block content %}
+<h2>Borrowing History</h2>
+
+<table>
+    <tr><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Fine</th></tr>
+    {% for row in rows %}
+    <tr>
+        <td>{{ row.title }}</td>
+        <td>{{ row.issue_date }}</td>
+        <td>{{ row.due_date }}</td>
+        <td>{{ row.return_date }}</td>
+        <td>{% if row.fine > 0 %}<span class="badge badge-red">Rs {{ row.fine }}</span>{% else %}Rs 0{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No returned books yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

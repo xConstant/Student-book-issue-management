@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}All Issues{% endblock %}
+{% block content %}
+<h2>All Issue Records</h2>
+
+<table>
+    <tr><th>Student</th><th>Book</th><th>Issue Date</th><th>Due Date</th><th>Return Date</th><th>Fine</th><th>Status</th></tr>
+    {% for i in issues %}
+    <tr>
+        <td>{{ i.student }}</td>
+        <td>{{ i.book }}</td>
+        <td>{{ i.issue_date }}</td>
+        <td>{{ i.due_date }}</td>
+        <td>{{ i.return_date }}</td>
+        <td>Rs {{ i.fine }}</td>
+        <td>
+            {% if i.status == 'Overdue' %}<span class="badge badge-red">Overdue</span>
+            {% elif i.status == 'Issued' %}<span class="badge badge-green">Issued</span>
+            {% else %}<span class="badge badge-grey">Returned</span>{% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7">No issue records yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}
